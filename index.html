@@ -8,7 +8,7 @@
   <title>30 Degree Engineering Consultants | استشارات هندسية متكاملة</title>
 
   <link rel="icon" href="logos/logo.png">
-  <link rel="stylesheet" href="30Degrees.css?v=5">
+  <link rel="stylesheet" href="30Degrees.css?v=6">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -316,13 +316,57 @@
           <div class="atlas-map-wrap reveal">
             <div class="atlas-map" id="atlasMap">
               <div class="map-grid-bg"></div>
-              <svg class="ksa-outline" viewBox="0 0 400 320" aria-hidden="true">
-                <path d="M96 42 L132 34 L170 50 L214 66 L262 84 L298 112 L322 146 L342 184 L318 228 L272 254 L220 264 L182 284 L148 268 L126 234 L108 196 L92 158 L78 124 L74 86 Z" />
+              <svg class="ksa-svg-map" id="ksaSvgMap" viewBox="0 0 640 480" role="img" aria-label="Saudi Arabia Project Atlas">
+                <defs>
+                  <linearGradient id="ksaFillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#174452" />
+                    <stop offset="55%" stop-color="#102f39" />
+                    <stop offset="100%" stop-color="#0c222a" />
+                  </linearGradient>
+                  <pattern id="ksaDots" width="12" height="12" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="0.9" fill="rgba(196, 168, 130, 0.16)" />
+                  </pattern>
+                  <filter id="ksaGlow" x="-15%" y="-15%" width="130%" height="130%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f9eb8" flood-opacity="0.22" />
+                  </filter>
+                  <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#c4a882" />
+                    <stop offset="100%" stop-color="#18b8d4" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Cartographic graticules -->
+                <g class="map-graticules">
+                  <line x1="0" y1="120" x2="640" y2="120" />
+                  <line x1="0" y1="240" x2="640" y2="240" />
+                  <line x1="0" y1="360" x2="640" y2="360" />
+                  <line x1="160" y1="0" x2="160" y2="480" />
+                  <line x1="320" y1="0" x2="320" y2="480" />
+                  <line x1="480" y1="0" x2="480" y2="480" />
+                </g>
+
+                <!-- Authentic Saudi Arabia Silhouette -->
+                <g class="ksa-land-group" filter="url(#ksaGlow)">
+                  <path class="ksa-land-fill" d="M 46.7 106.8 L 52.0 110.8 L 76.0 111.3 L 88.0 102.9 L 102.7 93.6 L 116.0 76.5 L 102.7 50.1 L 148.0 33.0 L 160.0 33.0 L 180.0 44.3 L 206.7 54.1 L 238.7 67.3 L 269.3 80.4 L 302.7 94.9 L 356.0 112.9 L 380.0 114.7 L 386.7 127.9 L 405.9 128.4 L 413.9 139.8 L 426.1 154.3 L 438.7 168.3 L 448.5 178.8 L 453.9 188.6 L 454.7 204.4 L 466.7 220.2 L 469.9 228.1 L 482.7 233.4 L 490.7 244.0 L 496.0 249.2 L 516.0 275.6 L 586.7 282.2 L 598.9 300.7 L 581.3 353.4 L 501.3 379.8 L 477.3 390.3 L 442.7 400.9 L 400.0 418.0 L 370.7 424.6 L 330.7 428.6 L 296.0 421.5 L 272.0 420.7 L 265.3 433.8 L 255.5 448.9 L 244.8 429.9 L 232.5 410.1 L 219.2 391.6 L 209.3 374.5 L 188.8 349.5 L 165.9 328.4 L 157.9 312.8 L 156.0 292.7 L 152.5 276.9 L 141.9 258.5 L 129.3 245.5 L 110.7 230.8 L 102.7 212.3 L 86.7 188.8 L 69.3 164.8 L 59.2 149.0 L 45.9 140.3 L 43.2 122.6 L 46.7 106.8 Z" fill="url(#ksaFillGrad)" />
+                  <path class="ksa-land-dots" d="M 46.7 106.8 L 52.0 110.8 L 76.0 111.3 L 88.0 102.9 L 102.7 93.6 L 116.0 76.5 L 102.7 50.1 L 148.0 33.0 L 160.0 33.0 L 180.0 44.3 L 206.7 54.1 L 238.7 67.3 L 269.3 80.4 L 302.7 94.9 L 356.0 112.9 L 380.0 114.7 L 386.7 127.9 L 405.9 128.4 L 413.9 139.8 L 426.1 154.3 L 438.7 168.3 L 448.5 178.8 L 453.9 188.6 L 454.7 204.4 L 466.7 220.2 L 469.9 228.1 L 482.7 233.4 L 490.7 244.0 L 496.0 249.2 L 516.0 275.6 L 586.7 282.2 L 598.9 300.7 L 581.3 353.4 L 501.3 379.8 L 477.3 390.3 L 442.7 400.9 L 400.0 418.0 L 370.7 424.6 L 330.7 428.6 L 296.0 421.5 L 272.0 420.7 L 265.3 433.8 L 255.5 448.9 L 244.8 429.9 L 232.5 410.1 L 219.2 391.6 L 209.3 374.5 L 188.8 349.5 L 165.9 328.4 L 157.9 312.8 L 156.0 292.7 L 152.5 276.9 L 141.9 258.5 L 129.3 245.5 L 110.7 230.8 L 102.7 212.3 L 86.7 188.8 L 69.3 164.8 L 59.2 149.0 L 45.9 140.3 L 43.2 122.6 L 46.7 106.8 Z" fill="url(#ksaDots)" />
+                  <path class="ksa-land-border" d="M 46.7 106.8 L 52.0 110.8 L 76.0 111.3 L 88.0 102.9 L 102.7 93.6 L 116.0 76.5 L 102.7 50.1 L 148.0 33.0 L 160.0 33.0 L 180.0 44.3 L 206.7 54.1 L 238.7 67.3 L 269.3 80.4 L 302.7 94.9 L 356.0 112.9 L 380.0 114.7 L 386.7 127.9 L 405.9 128.4 L 413.9 139.8 L 426.1 154.3 L 438.7 168.3 L 448.5 178.8 L 453.9 188.6 L 454.7 204.4 L 466.7 220.2 L 469.9 228.1 L 482.7 233.4 L 490.7 244.0 L 496.0 249.2 L 516.0 275.6 L 586.7 282.2 L 598.9 300.7 L 581.3 353.4 L 501.3 379.8 L 477.3 390.3 L 442.7 400.9 L 400.0 418.0 L 370.7 424.6 L 330.7 428.6 L 296.0 421.5 L 272.0 420.7 L 265.3 433.8 L 255.5 448.9 L 244.8 429.9 L 232.5 410.1 L 219.2 391.6 L 209.3 374.5 L 188.8 349.5 L 165.9 328.4 L 157.9 312.8 L 156.0 292.7 L 152.5 276.9 L 141.9 258.5 L 129.3 245.5 L 110.7 230.8 L 102.7 212.3 L 86.7 188.8 L 69.3 164.8 L 59.2 149.0 L 45.9 140.3 L 43.2 122.6 L 46.7 106.8 Z" />
+                </g>
+
+                <!-- Geographic Water & Region Labels -->
+                <text class="svg-sea-label" x="88" y="348" transform="rotate(56 88 348)" data-i18n="atlas_redsea">البحر الأحمر</text>
+                <text class="svg-sea-label" x="506" y="156" transform="rotate(34 506 156)" data-i18n="atlas_gulf">الخليج العربي</text>
+                <text class="svg-country-label" x="340" y="318" text-anchor="middle" data-i18n="atlas_ksa">المملكة العربية السعودية</text>
+
+                <!-- Dynamic Connection Arcs -->
+                <g id="mapArcs"></g>
+
+                <!-- Interactive City Pins -->
+                <g id="mapPins"></g>
               </svg>
-              <span class="sea-tag" data-i18n="atlas_redsea">البحر الأحمر</span>
-              <span class="country-tag" data-i18n="atlas_ksa">المملكة العربية السعودية</span>
-              <div id="mapPins"></div>
-              <div class="map-legend" data-i18n="atlas_legend">خريطة إرشادية على مستوى المدن</div>
+              <div class="map-legend">
+                <span class="legend-dot hq"></span>
+                <span data-i18n="atlas_legend">خريطة تفاعلية للمملكة العربية السعودية</span>
+              </div>
             </div>
           </div>
         </div>
@@ -501,18 +545,18 @@
               <div class="form-row">
                 <div class="form-group">
                   <label for="f-name" data-i18n="form_name">الاسم الكامل / الشركة</label>
-                  <input id="f-name" type="text" name="name" required placeholder="الاسم الكامل" data-i18n-placeholder="form_name">
+                  <input id="f-name" type="text" name="name" required autocomplete="name" placeholder="الاسم الكامل" data-i18n-placeholder="form_name">
                 </div>
                 <div class="form-group">
                   <label for="f-email" data-i18n="form_email">البريد الإلكتروني</label>
-                  <input id="f-email" type="email" name="email" required placeholder="example@domain.com" data-i18n-placeholder="form_email">
+                  <input id="f-email" type="email" name="email" required autocomplete="email" placeholder="example@domain.com" data-i18n-placeholder="form_email">
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
                   <label for="f-phone" data-i18n="form_phone">رقم الهاتف</label>
-                  <input id="f-phone" type="tel" name="phone" placeholder="+966 5X XXX XXXX" data-i18n-placeholder="form_phone">
+                  <input id="f-phone" type="tel" name="phone" autocomplete="tel" placeholder="+966 5X XXX XXXX" data-i18n-placeholder="form_phone">
                 </div>
                 <div class="form-group">
                   <label for="f-service" data-i18n="form_service_label">الخدمة المطلوبة</label>
@@ -641,7 +685,7 @@
     </div>
   </dialog>
 
-  <script src="translations.js?v=5"></script>
-  <script src="30Degrees.js?v=5"></script>
+  <script src="translations.js?v=6"></script>
+  <script src="30Degrees.js?v=6"></script>
 </body>
 </html>

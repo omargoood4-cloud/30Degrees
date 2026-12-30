@@ -139,13 +139,13 @@
   ];
 
   const cities = [
-    { id: 'jeddah', name: ['جدة', 'Jeddah'], x: 26, y: 66, desc: ['المقر الرئيسي لثلاثون درجة — مركز التصميم المعماري والهندسي والسلامة.', 'Headquarters of Thirty Degrees — architecture, engineering, and fire safety hub.'], link: 'https://www.openstreetmap.org/?mlat=21.54&mlon=39.2#map=11/21.54/39.2' },
-    { id: 'riyadh', name: ['الرياض', 'Riyadh'], x: 60, y: 50, desc: ['الفرع الإقليمي — إدارة المشاريع والاستشارات الهندسية للمشاريع التجارية والمؤسسية.', 'Regional office — project management and multidisciplinary engineering consultancy.'], link: 'https://www.openstreetmap.org/#map=10/24.71/46.67' },
-    { id: 'makkah', name: ['مكة المكرمة', 'Makkah'], x: 30, y: 69, desc: ['خبرات متخصصة في المباني عالية الكثافة ودراسات السلامة والإخلاء.', 'Specialized expertise in high-density environments and life-safety studies.'], link: 'https://www.openstreetmap.org/?mlat=21.42&mlon=39.83#map=11/21.42/39.83' },
-    { id: 'madinah', name: ['المدينة المنورة', 'Madinah'], x: 28, y: 49, desc: ['استشارات معمارية وهندسية تراعي خصوصية السياق العمراني والضيافة.', 'Architectural and engineering consultancy sensitive to urban and hospitality context.'], link: 'https://www.openstreetmap.org/?mlat=24.47&mlon=39.61#map=11/24.47/39.61' },
-    { id: 'yanbu', name: ['ينبع', 'Yanbu'], x: 21, y: 52, desc: ['تطوير مشاريع ساحلية وصناعية وتنسيق متطلبات السلامة.', 'Coastal and industrial developments with coordinated safety documentation.'], link: 'https://www.openstreetmap.org/#map=10/24.09/38.06' },
-    { id: 'hail', name: ['حائل', 'Hail'], x: 38, y: 34, desc: ['تقييمات هندسية واستشارات تصميم وإشراف في المنطقة الشمالية.', 'Engineering assessments, design consultancy, and supervision in the northern region.'], link: 'https://www.openstreetmap.org/#map=10/27.52/41.69' },
-    { id: 'bisha', name: ['بيشة', 'Bisha'], x: 40, y: 74, desc: ['دراسات هندسية ومشاريع تنموية ومرافق خدمية.', 'Engineering studies, civic developments, and service facilities.'], link: 'https://www.openstreetmap.org/#map=10/20.00/42.61' }
+    { id: 'jeddah', name: ['جدة', 'Jeddah'], x: 159.2, y: 312.8, side: 'left', hq: true, desc: ['المقر الرئيسي لثلاثون درجة — مركز التصميم المعماري والهندسي والسلامة.', 'Headquarters of Thirty Degrees — architecture, engineering, and fire safety hub.'], link: 'https://www.openstreetmap.org/?mlat=21.54&mlon=39.2#map=11/21.54/39.2' },
+    { id: 'riyadh', name: ['الرياض', 'Riyadh'], x: 359.2, y: 229.2, side: 'right', hq: true, desc: ['الفرع الإقليمي — إدارة المشاريع والاستشارات الهندسية للمشاريع التجارية والمؤسسية.', 'Regional office — project management and multidisciplinary engineering consultancy.'], link: 'https://www.openstreetmap.org/#map=10/24.71/46.67' },
+    { id: 'makkah', name: ['مكة المكرمة', 'Makkah'], x: 176.8, y: 316.0, side: 'right', desc: ['خبرات متخصصة في المباني عالية الكثافة ودراسات السلامة والإخلاء.', 'Specialized expertise in high-density environments and life-safety studies.'], link: 'https://www.openstreetmap.org/?mlat=21.42&mlon=39.83#map=11/21.42/39.83' },
+    { id: 'madinah', name: ['المدينة المنورة', 'Madinah'], x: 170.9, y: 235.5, side: 'right', desc: ['استشارات معمارية وهندسية تراعي خصوصية السياق العمراني والضيافة.', 'Architectural and engineering consultancy sensitive to urban and hospitality context.'], link: 'https://www.openstreetmap.org/?mlat=24.47&mlon=39.61#map=11/24.47/39.61' },
+    { id: 'yanbu', name: ['ينبع', 'Yanbu'], x: 129.6, y: 245.5, side: 'left', desc: ['تطوير مشاريع ساحلية وصناعية وتنسيق متطلبات السلامة.', 'Coastal and industrial developments with coordinated safety documentation.'], link: 'https://www.openstreetmap.org/#map=10/24.09/38.06' },
+    { id: 'hail', name: ['حائل', 'Hail'], x: 226.4, y: 155.1, side: 'top', desc: ['تقييمات هندسية واستشارات تصميم وإشراف في المنطقة الشمالية.', 'Engineering assessments, design consultancy, and supervision in the northern region.'], link: 'https://www.openstreetmap.org/#map=10/27.52/41.69' },
+    { id: 'bisha', name: ['بيشة', 'Bisha'], x: 250.9, y: 353.4, side: 'right', desc: ['دراسات هندسية ومشاريع تنموية ومرافق خدمية.', 'Engineering studies, civic developments, and service facilities.'], link: 'https://www.openstreetmap.org/#map=10/20.00/42.61' }
   ];
 
   const labCategories = [
@@ -389,29 +389,103 @@
   function renderAtlas() {
     const list = $('#cityList');
     const pins = $('#mapPins');
+    const arcs = $('#mapArcs');
     const details = $('#cityDetails');
     if (!list || !pins || !details) return;
 
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const svgEl = (tag, attrs = {}, text) => {
+      const n = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, String(v)));
+      if (text !== undefined) n.textContent = text;
+      return n;
+    };
+
     list.replaceChildren();
     pins.replaceChildren();
+    if (arcs) arcs.replaceChildren();
     details.replaceChildren();
+
+    const jeddah = cities.find(c => c.id === 'jeddah');
+    const riyadh = cities.find(c => c.id === 'riyadh');
+    const chosen = cities.find(c => c.id === activeCity) || cities[0];
+
+    const makeArcPath = (a, b) => {
+      const mx = (a.x + b.x) / 2;
+      const my = (a.y + b.y) / 2 - Math.min(48, Math.hypot(b.x - a.x, b.y - a.y) * 0.22);
+      return `M ${a.x} ${a.y} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${b.x} ${b.y}`;
+    };
+
+    if (arcs && jeddah && riyadh) {
+      arcs.append(svgEl('path', { class: 'map-arc-base', d: makeArcPath(jeddah, riyadh) }));
+      if (chosen.id !== 'jeddah') {
+        arcs.append(svgEl('path', { class: 'map-arc-active', d: makeArcPath(jeddah, chosen) }));
+      } else {
+        arcs.append(svgEl('path', { class: 'map-arc-active', d: makeArcPath(jeddah, riyadh) }));
+      }
+    }
 
     cities.forEach(c => {
       const active = c.id === activeCity;
-      const btn = el('button', active ? 'active' : '', loc(c.name));
+      const label = loc(c.name);
+
+      // Sidebar pill button
+      const btn = el('button', active ? 'active' : '', label);
       btn.type = 'button';
       btn.onclick = () => { activeCity = c.id; renderAtlas(); };
       list.append(btn);
 
-      const pin = el('button', `map-pin${active ? ' active' : ''}`, loc(c.name));
-      pin.type = 'button';
-      pin.style.left = c.x + '%';
-      pin.style.top = c.y + '%';
-      pin.onclick = () => { activeCity = c.id; renderAtlas(); };
-      pins.append(pin);
+      // SVG Interactive Pin
+      const g = svgEl('g', {
+        class: `svg-pin${active ? ' active' : ''}${c.hq ? ' is-hq' : ''}`,
+        tabindex: '0',
+        role: 'button',
+        'aria-label': label
+      });
+
+      if (active) {
+        g.append(svgEl('circle', { class: 'pin-pulse', cx: c.x, cy: c.y, r: 9 }));
+      }
+      g.append(svgEl('circle', { class: 'pin-ring', cx: c.x, cy: c.y, r: active ? 7.5 : (c.hq ? 6.5 : 5.2) }));
+      g.append(svgEl('circle', { class: 'pin-core', cx: c.x, cy: c.y, r: active ? 3 : 2.3 }));
+
+      // Non-overlapping pill label positioned cleanly per city
+      const padX = 9;
+      const approxW = Math.max(46, label.length * 7.2 + padX * 2);
+      const pillH = 22;
+      let rx = c.x + 12;
+      let ry = c.y - pillH / 2;
+      if (c.side === 'left') {
+        rx = c.x - approxW - 12;
+      } else if (c.side === 'top') {
+        rx = c.x - approxW / 2;
+        ry = c.y - pillH - 12;
+      }
+
+      g.append(svgEl('rect', {
+        class: 'pin-label-bg',
+        x: rx.toFixed(1),
+        y: ry.toFixed(1),
+        width: approxW.toFixed(1),
+        height: pillH,
+        rx: 11
+      }));
+      g.append(svgEl('text', {
+        class: 'pin-label-text',
+        x: (rx + approxW / 2).toFixed(1),
+        y: (ry + 14.5).toFixed(1),
+        'text-anchor': 'middle'
+      }, label));
+
+      const selectCity = () => { activeCity = c.id; renderAtlas(); };
+      g.addEventListener('click', selectCity);
+      g.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCity(); }
+      });
+
+      pins.append(g);
     });
 
-    const chosen = cities.find(c => c.id === activeCity) || cities[0];
     details.append(el('h3', '', loc(chosen.name)), el('p', '', loc(chosen.desc)));
     const a = el('a', 'city-map-link', tr('فتح خريطة المدينة ↗', 'Open city map ↗'));
     a.href = chosen.link;
